@@ -1,0 +1,58 @@
+{
+  "name": "pollution-monitoring-system",
+  "version": "1.0.0",
+  "description": "污染源自动监控与环保执法调度桌面系统",
+  "main": "dist-electron/main.js",
+  "author": "Environmental Protection Bureau",
+  "license": "MIT",
+  "scripts": {
+    "dev": "vite",
+    "build": "vue-tsc --noEmit && vite build && electron-builder",
+    "preview": "vite preview",
+    "electron:dev": "vite --mode electron",
+    "electron:build": "vue-tsc --noEmit && vite build && electron-builder"
+  },
+  "dependencies": {
+    "vue": "^3.4.21",
+    "vue-router": "^4.3.0",
+    "pinia": "^2.1.7",
+    "element-plus": "^2.6.2",
+    "@element-plus/icons-vue": "^2.3.1",
+    "echarts": "^5.5.0",
+    "dayjs": "^1.11.10",
+    "jspdf": "^2.5.1",
+    "html2canvas": "^1.4.1",
+    "axios": "^1.6.8",
+    "lodash-es": "^4.17.21"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^5.0.4",
+    "typescript": "^5.4.3",
+    "vite": "^5.2.6",
+    "vite-plugin-electron": "^0.28.4",
+    "vite-plugin-electron-renderer": "^0.14.5",
+    "electron": "^29.1.4",
+    "electron-builder": "^24.13.3",
+    "vue-tsc": "^2.0.7",
+    "@types/node": "^20.11.30",
+    "@types/lodash-es": "^4.17.12",
+    "sass": "^1.72.0",
+    "unplugin-auto-import": "^0.17.5",
+    "unplugin-vue-components": "^0.26.0"
+  },
+  "build": {
+    "appId": "com.epb.pollution-monitor",
+    "productName": "污染源自动监控系统",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "dist",
+      "dist-electron"
+    ],
+    "win": {
+      "target": "nsis",
+      "icon": "build/icon.ico"
+    }
+  }
+}
